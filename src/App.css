@@ -1,53 +1,39 @@
-/* App.css */
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: rgba(221, 234, 255, 1);
-  margin: 0;
-  padding: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f4f8;
 }
 
-div {
-  box-sizing: border-box;
-}
-
-.quiz-container {
-  max-width: 500px;
-  margin: 60px auto;
-  padding: 30px;
-  background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+.container {
+  width: 420px;
+  margin: 100px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
   text-align: center;
+  box-shadow: 0px 0px 10px gray;
 }
 
 h2 {
   margin-bottom: 20px;
-  color: #333;
-}
-
-h3 {
-  color: #444;
-  margin-bottom: 10px;
 }
 
 p {
   font-size: 18px;
-  color: #666;
 }
 
 button {
+  display: block;
   width: 100%;
-  padding: 12px;
+  padding: 10px;
   margin: 8px 0;
-  font-size: 16px;
-  background-color: #c8eec9ff;
-  color: black;
   border: none;
+  background: #e6ebf1;
+  color: black;
   border-radius: 6px;
+  font-size: 16px;
   cursor: pointer;
-  transition: background 0.3s;
 }
 
 button:hover {
-  background-color: #aaf5aeff;
+  background: #71a3da;
 }

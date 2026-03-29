@@ -1,26 +1,86 @@
-import { useState } from 'react';
-import './App.css';
+import { useState } from "react";
+import "./App.css";
 
 const questions = [
   {
-    question: 'What is the capital of France?',
-    options: ['Berlin', 'Madrid', 'Paris', 'London'],
-    answer: 'Paris'
-  },
-  {
-    question: 'Which language runs in a web browser?',
-    options: ['Java', 'C', 'Python', 'JavaScript'],
-    answer: 'JavaScript'
-  },
-  {
-    question: 'What does CSS stand for?',
+    question: "What is React?",
     options: [
-      'Central Style Sheets',
-      'Cascading Style Sheets',
-      'Cascading Simple Sheets',
-      'Cars SUVs Sailboats'
+      "A JavaScript library for building user interfaces",
+      "A database",
+      "A programming language",
+      "A backend framework"
     ],
-    answer: 'Cascading Style Sheets'
+    answer: "A JavaScript library for building user interfaces"
+  },
+  {
+    question: "Which company developed React?",
+    options: ["Google", "Microsoft", "Facebook", "Amazon"],
+    answer: "Facebook"
+  },
+  {
+    question: "What is JSX?",
+    options: [
+      "Java Syntax Extension",
+      "JavaScript XML",
+      "Java Extra Syntax",
+      "JSON XML"
+    ],
+    answer: "JavaScript XML"
+  },
+  {
+    question: "Which hook is used to manage state in React?",
+    options: ["useEffect", "useState", "useRef", "useContext"],
+    answer: "useState"
+  },
+  {
+    question: "What are props in React?",
+    options: [
+      "A way to pass data to components",
+      "A database",
+      "A styling method",
+      "A server request"
+    ],
+    answer: "A way to pass data to components"
+  },
+  {
+    question: "Which hook is used for side effects?",
+    options: ["useState", "useEffect", "useRef", "useMemo"],
+    answer: "useEffect"
+  },
+  {
+    question: "What is a component in React?",
+    options: [
+      "Reusable piece of UI",
+      "Database table",
+      "CSS file",
+      "Server API"
+    ],
+    answer: "Reusable piece of UI"
+  },
+  {
+    question: "Which method is used to render React to the DOM?",
+    options: [
+      "ReactDOM.render()",
+      "renderDOM()",
+      "showReact()",
+      "displayDOM()"
+    ],
+    answer: "ReactDOM.render()"
+  },
+  {
+    question: "What is the Virtual DOM?",
+    options: [
+      "A real DOM element",
+      "A lightweight copy of the real DOM",
+      "A database",
+      "A browser extension"
+    ],
+    answer: "A lightweight copy of the real DOM"
+  },
+  {
+    question: "Which keyword is used to create a functional component?",
+    options: ["function", "class", "component", "create"],
+    answer: "function"
   }
 ];
 
@@ -29,11 +89,13 @@ export default function App() {
   const [score, setScore] = useState(0);
   const [showResult, setShowResult] = useState(false);
 
-    function handleAnswer(option) {
+  function handleAnswer(option) {
     if (option === questions[current].answer) {
       setScore(score + 1);
     }
+
     const next = current + 1;
+
     if (next < questions.length) {
       setCurrent(next);
     } else {
@@ -42,13 +104,15 @@ export default function App() {
   }
 
   return (
-    <div>
-      <h2>Simple Quiz App</h2>
+    <div className="container">
+      <h2>React Quiz App</h2>
 
       {showResult ? (
         <div>
-          <h3>Quiz Completed!</h3>
-          <p>Your Score: {score} / {questions.length}</p>
+          <h3>Quiz Completed 🎉</h3>
+          <p>
+            Your Score: {score} / {questions.length}
+          </p>
         </div>
       ) : (
         <div>
@@ -56,11 +120,9 @@ export default function App() {
           <p>{questions[current].question}</p>
 
           {questions[current].options.map((option, index) => (
-            <div key={index}>
-              <button onClick={() => handleAnswer(option)}>
-                {option}
-              </button>
-            </div>
+            <button key={index} onClick={() => handleAnswer(option)}>
+              {option}
+            </button>
           ))}
         </div>
       )}
